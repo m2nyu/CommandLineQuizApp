@@ -1,0 +1,252 @@
+[
+    {
+        "question": "What is the capital of Japan?",
+        "options": ["Tokyo", "Beijing", "Seoul", "Bangkok"],
+        "answer": "Tokyo"
+    },
+    {
+        "question": "Who wrote 'Romeo and Juliet'?",
+        "options": ["William Shakespeare", "Charles Dickens", "Jane Austen", "Leo Tolstoy"],
+        "answer": "William Shakespeare"
+    },
+    {
+        "question": "What is the largest ocean on Earth?",
+        "options": ["Pacific Ocean", "Atlantic Ocean", "Indian Ocean", "Arctic Ocean"],
+        "answer": "Pacific Ocean"
+    },
+    {
+        "question": "What is the chemical symbol for Gold?",
+        "options": ["Go", "Au", "Ag", "G"],
+        "answer": "Au"
+    },
+    {
+        "question": "How many continents are there?",
+        "options": ["5", "6", "7", "8"],
+        "answer": "7"
+    },
+    {
+        "question": "What is the tallest mountain in the world?",
+        "options": ["K2", "Kangchenjunga", "Makalu", "Mount Everest"],
+        "answer": "Mount Everest"
+    },
+    {
+        "question": "Who painted the Mona Lisa?",
+        "options": ["Vincent van Gogh", "Pablo Picasso", "Leonardo da Vinci", "Michelangelo"],
+        "answer": "Leonardo da Vinci"
+    },
+    {
+        "question": "What is the currency of the United Kingdom?",
+        "options": ["Euro", "Dollar", "Yen", "Pound Sterling"],
+        "answer": "Pound Sterling"
+    },
+    {
+        "question": "What is the longest river in the world?",
+        "options": ["Amazon River", "Nile River", "Mississippi River", "Yangtze River"],
+        "answer": "Nile River"
+    },
+    {
+        "question": "What is the main ingredient in guacamole?",
+        "options": ["Tomato", "Onion", "Avocado", "Pepper"],
+        "answer": "Avocado"
+    },
+    {
+        "question": "In which country would you find the Pyramids of Giza?",
+        "options": ["Sudan", "Mexico", "Egypt", "Peru"],
+        "answer": "Egypt"
+    },
+    {
+        "question": "What is the hardest natural substance on Earth?",
+        "options": ["Gold", "Iron", "Diamond", "Quartz"],
+        "answer": "Diamond"
+    },
+    {
+        "question": "What is the square root of 144?",
+        "options": ["10", "12", "14", "16"],
+        "answer": "12"
+    },
+    {
+        "question": "Which planet is known as the Red Planet?",
+        "options": ["Mars", "Jupiter", "Venus", "Saturn"],
+        "answer": "Mars"
+    },
+    {
+        "question": "What is the name of the galaxy that contains our Solar System?",
+        "options": ["Andromeda", "Triangulum", "Whirlpool", "Milky Way"],
+        "answer": "Milky Way"
+    },
+    {
+        "question": "Who discovered penicillin?",
+        "options": ["Marie Curie", "Alexander Fleming", "Isaac Newton", "Albert Einstein"],
+        "answer": "Alexander Fleming"
+    },
+    {
+        "question": "What is the capital of Australia?",
+        "options": ["Sydney", "Melbourne", "Brisbane", "Canberra"],
+        "answer": "Canberra"
+    },
+    {
+        "question": "What is the most widely spoken language in the world by number of native speakers?",
+        "options": ["Spanish", "English", "Mandarin Chinese", "Hindi"],
+        "answer": "Mandarin Chinese"
+    },
+    {
+        "question": "What is the smallest prime number?",
+        "options": ["0", "1", "2", "3"],
+        "answer": "2"
+    },
+    {
+        "question": "Who was the first person to step on the moon?",
+        "options": ["Buzz Aldrin", "Yuri Gagarin", "Neil Armstrong", "Michael Collins"],
+        "answer": "Neil Armstrong"
+    },
+    {
+        "question": "What is the freezing point of water in Celsius?",
+        "options": ["0°C", "32°C", "100°C", "-10°C"],
+        "answer": "0°C"
+    },
+    {
+        "question": "What does 'www' stand for in a website address?",
+        "options": ["World Wide Web", "World Web Wait", "World Wide Wait", "World Web Web"],
+        "answer": "World Wide Web"
+    },
+    {
+        "question": "What is the capital of Canada?",
+        "options": ["Toronto", "Vancouver", "Montreal", "Ottawa"],
+        "answer": "Ottawa"
+    },
+    {
+        "question": "How many bones are in the adult human body?",
+        "options": ["206", "212", "198", "201"],
+        "answer": "206"
+    },
+    {
+        "question": "What is the largest mammal in the world?",
+        "options": ["Elephant", "Blue Whale", "Giraffe", "Great White Shark"],
+        "answer": "Blue Whale"
+    },
+    {
+        "question": "Which country is known as the Land of the Rising Sun?",
+        "options": ["China", "Japan", "South Korea", "Thailand"],
+        "answer": "Japan"
+    },
+    {
+        "question": "What is the chemical formula for water?",
+        "options": ["H2O", "CO2", "O2", "H2"],
+        "answer": "H2O"
+    },
+    {
+        "question": "Who wrote '1984'?",
+        "options": ["George Orwell", "Aldous Huxley", "J.K. Rowling", "Ernest Hemingway"],
+        "answer": "George Orwell"
+    },
+    {
+        "question": "What is the capital of Italy?",
+        "options": ["Venice", "Milan", "Rome", "Naples"],
+        "answer": "Rome"
+    },
+    {
+        "question": "What is the most common blood type in humans?",
+        "options": ["A+", "B-", "AB+", "O+"],
+        "answer": "O+"
+    },
+    {
+        "question": "What is the main gas that makes up the Earth's atmosphere?",
+        "options": ["Oxygen", "Carbon Dioxide", "Nitrogen", "Argon"],
+        "answer": "Nitrogen"
+    },
+    {
+        "question": "Which artist famously cut off his own ear?",
+        "options": ["Pablo Picasso", "Claude Monet", "Salvador Dalí", "Vincent van Gogh"],
+        "answer": "Vincent van Gogh"
+    },
+    {
+        "question": "What is the largest country in the world by area?",
+        "options": ["China", "USA", "Canada", "Russia"],
+        "answer": "Russia"
+    },
+    {
+        "question": "What are the primary components of a star?",
+        "options": ["Rock and Ice", "Hydrogen and Helium", "Liquid Metal and Rock", "Oxygen and Nitrogen"],
+        "answer": "Hydrogen and Helium"
+    },
+    {
+        "question": "How many players are on a standard soccer team on the field?",
+        "options": ["9", "10", "11", "12"],
+        "answer": "11"
+    },
+    {
+        "question": "What is the study of fossils called?",
+        "options": ["Biology", "Geology", "Paleontology", "Archaeology"],
+        "answer": "Paleontology"
+    },
+    {
+        "question": "Who is credited with inventing the telephone?",
+        "options": ["Thomas Edison", "Alexander Graham Bell", "Nikola Tesla", "Guglielmo Marconi"],
+        "answer": "Alexander Graham Bell"
+    },
+    {
+        "question": "What is the capital of Spain?",
+        "options": ["Barcelona", "Seville", "Madrid", "Lisbon"],
+        "answer": "Madrid"
+    },
+    {
+        "question": "What is the fastest land animal?",
+        "options": ["Lion", "Cheetah", "Leopard", "Ostrich"],
+        "answer": "Cheetah"
+    },
+    {
+        "question": "What is the name of the Greek god of the sky?",
+        "options": ["Zeus", "Poseidon", "Hades", "Apollo"],
+        "answer": "Zeus"
+    },
+    {
+        "question": "What are the primary colors in painting?",
+        "options": ["Red, Yellow, Blue", "Red, Green, Blue", "Cyan, Magenta, Yellow", "Orange, Green, Purple"],
+        "answer": "Red, Yellow, Blue"
+    },
+    {
+        "question": "What is the largest desert in the world?",
+        "options": ["Sahara", "Gobi", "Kalahari", "Antarctica"],
+        "answer": "Antarctica"
+    },
+    {
+        "question": "Who painted the ceiling of the Sistine Chapel?",
+        "options": ["Leonardo da Vinci", "Raphael", "Donatello", "Michelangelo"],
+        "answer": "Michelangelo"
+    },
+    {
+        "question": "What is the boiling point of water in Fahrenheit?",
+        "options": ["100°F", "180°F", "212°F", "250°F"],
+        "answer": "212°F"
+    },
+    {
+        "question": "In which sport would you perform a 'slam dunk'?",
+        "options": ["Baseball", "American Football", "Basketball", "Ice Hockey"],
+        "answer": "Basketball"
+    },
+    {
+        "question": "What is the capital of Brazil?",
+        "options": ["Rio de Janeiro", "São Paulo", "Brasília", "Salvador"],
+        "answer": "Brasília"
+    },
+    {
+        "question": "What is commonly called the 'powerhouse of the cell'?",
+        "options": ["Nucleus", "Ribosome", "Mitochondria", "Cell Membrane"],
+        "answer": "Mitochondria"
+    },
+    {
+        "question": "What is the official language of Egypt?",
+        "options": ["English", "French", "Arabic", "Egyptian"],
+        "answer": "Arabic"
+    },
+    {
+        "question": "Who wrote 'The Catcher in the Rye'?",
+        "options": ["J.D. Salinger", "F. Scott Fitzgerald", "Ernest Hemingway", "Mark Twain"],
+        "answer": "J.D. Salinger"
+    },
+    {
+        "question": "What is the smallest continent by land area?",
+        "options": ["South America", "Europe", "Antarctica", "Australia"],
+        "answer": "Australia"
+    }
+]

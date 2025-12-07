@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Knowledge Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.7); }
+            80% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            50% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        .animate-slide-in-up {
+            animation: slideInUp 0.4s ease-out forwards;
+            opacity: 0; 
+        }
+        .animate-pop-in {
+            animation: popIn 0.5s ease-out;
+        }
+        .animate-pulse-correct {
+            animation: pulse 1s ease-out 2;
+        }
+        .correct {
+            background-color: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+            font-weight: 600;
+        }
+        .wrong {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+        .faded-out {
+            opacity: 0.6;
+            background-color: #f3f4f6;
+            dark:bg-gray-700;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white flex items-center justify-center min-h-screen p-4 transition-colors">
+
+    <div id="quiz-container" class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-xl shadow-2xl w-full max-w-lg transition-all overflow-hidden">
+        
+        <div id="welcome-screen" class="animate-fade-in">
+            <h1 class="text-3xl font-bold text-center mb-4 text-blue-600 dark:text-blue-400">Welcome to the Quiz!</h1>
+            <p class="text-center text-lg text-gray-700 dark:text-gray-300 mb-8">Test your general knowledge. You'll get 50 questions.</p>
+            <p id="loading-text" class="text-center text-gray-500 dark:text-gray-400 mb-4">Loading questions...</p>
+            <button id="start-button" class="w-full bg-blue-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-blue-700 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-105 active:scale-100">
+                Start Quiz
+            </button>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5 mb-4">
+                <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+            </div>
+
+            <div class="mb-6">
+                <p id="question-counter" class="text-sm text-gray-500 dark:text-gray-400">Question 1 of 50</p>
+                <h2 id="question-text" class="text-2xl font-semibold my-4" style="min-height: 8rem;">
+                    Question text will go here...
+                </h2>
+            </div>
+            
+            <div id="options-container" class="space-y-4">
+            </div>
+
+            <p id="feedback" class="mt-4 text-center font-medium h-6"></p>
+        </div>
+
+        <div id="results-screen" class="hidden text-center">
+            <h2 class="text-3xl font-bold mb-4">Quiz Complete!</h2>
+            <p class="text-xl mb-6 text-gray-700 dark:text-gray-300">Your final score is:</p>
+            <p id="final-score" class="text-6xl font-extrabold text-blue-600 dark:text-blue-400 mb-8">0 / 0</p>
+            <p id="final-percentage" class="text-2xl mb-8 font-semibold">0%</p>
+            <button id="restart-button" class="w-full bg-blue-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 active:scale-100">
+                Restart Quiz
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        
+        const startButton = document.getElementById('start-button');
+        const restartButton = document.getElementById('restart-button');
+        const loadingText = document.getElementById('loading-text');
+
+        const progressBar = document.getElementById('progress-bar');
+        const questionCounter = document.getElementById('question-counter');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedback = document.getElementById('feedback');
+
+        const finalScore = document.getElementById('final-score');
+        const finalPercentage = document.getElementById('final-percentage');
+
+        let allQuestions = [];
+        let shuffledQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        const totalQuestions = 50; 
+        let scoreCountUpInterval; 
+
+        async function loadQuestions() {
+            try {
+                const response = await fetch('questions.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                allQuestions = await response.json();
+                
+                if (allQuestions.length > 0) {
+                    loadingText.textContent = `Loaded ${allQuestions.length} questions. Ready!`;
+                    startButton.disabled = false;
+                    startButton.textContent = 'Start Quiz';
+                } else {
+                    loadingText.textContent = 'No questions found in the file.';
+                }
+            } catch (error) {
+                console.error("Failed to load questions:", error);
+                loadingText.textContent = 'Failed to load questions. Please check the console.';
+            }
+        }
+
+        function startQuiz() {
+            clearInterval(scoreCountUpInterval);
+
+            score = 0;
+            currentQuestionIndex = 0;
+            shuffledQuestions = [...allQuestions].sort(() => Math.random() - 0.5);
+            shuffledQuestions = shuffledQuestions.slice(0, totalQuestions); 
+
+            welcomeScreen.classList.add('hidden');
+            resultsScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            optionsContainer.innerHTML = '';
+            feedback.textContent = '';
+            
+            const question = shuffledQuestions[currentQuestionIndex];
+            if (!question) {
+                console.error("Ran out of questions or question is malformed.");
+                showResults();
+                return;
+            }
+
+            const progressPercentage = ((currentQuestionIndex + 1) / totalQuestions) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+
+            questionCounter.textContent = `Question ${currentQuestionIndex + 1} of ${totalQuestions}`;
+            
+            questionText.textContent = question.question;
+            questionText.classList.add('animate-fade-in');
+            setTimeout(() => questionText.classList.remove('animate-fade-in'), 500);
+
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.className = 'block w-full text-left p-4 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 animate-slide-in-up';
+                button.style.animationDelay = `${index * 100}ms`;
+                
+                button.addEventListener('click', (event) => selectAnswer(event, option));
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectAnswer(event, selectedOption) {
+            const correct = selectedOption === shuffledQuestions[currentQuestionIndex].answer;
+            const selectedButton = event.target;
+            const correctAnswerText = shuffledQuestions[currentQuestionIndex].answer;
+
+            Array.from(optionsContainer.children).forEach(btn => {
+                btn.disabled = true;
+                
+                if (btn.textContent === correctAnswerText) {
+                    btn.classList.add('correct');
+                    btn.classList.add('animate-pulse-correct');
+                } else if (btn === selectedButton) {
+                    btn.classList.add('wrong');
+                } else {
+                    btn.classList.add('faded-out');
+                }
+            });
+
+            if (correct) {
+                score++;
+                feedback.textContent = 'Correct!';
+                feedback.className = 'mt-4 text-center font-medium h-6 text-green-600 dark:text-green-400 animate-fade-in';
+            } else {
+                feedback.textContent = `Wrong! The correct answer was: ${correctAnswerText}`;
+                feedback.className = 'mt-4 text-center font-medium h-6 text-red-600 dark:text-red-400 animate-fade-in';
+            }
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < totalQuestions) {
+                    displayQuestion();
+                } else {
+                    showResults();
+                }
+            }, 2500); 
+        }
+
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+            
+            resultsScreen.classList.add('animate-pop-in');
+
+            let currentScore = 0;
+            const targetScore = score;
+            const targetPercentage = (targetScore / totalQuestions) * 100;
+
+            finalScore.textContent = `0 / ${totalQuestions}`;
+            finalPercentage.textContent = '0.00%';
+            
+            if (targetScore === 0) {
+                finalScore.textContent = `0 / ${totalQuestions}`;
+                finalPercentage.textContent = '0.00%';
+                return;
+            }
+
+            const increment = targetScore / 50; 
+            
+            scoreCountUpInterval = setInterval(() => {
+                currentScore += increment;
+                if (currentScore >= targetScore) {
+                    clearInterval(scoreCountUpInterval);
+                    currentScore = targetScore; 
+                }
+                
+                const currentPercentage = (currentScore / totalQuestions) * 100;
+                finalScore.textContent = `${Math.ceil(currentScore)} / ${totalQuestions}`;
+                finalPercentage.textContent = `${currentPercentage.toFixed(2)}%`;
+
+                if (currentScore === targetScore) {
+                    finalScore.classList.add('animate-pop-in');
+                }
+
+            }, 40); 
+        }
+
+        startButton.addEventListener('click', startQuiz);
+        restartButton.addEventListener('click', startQuiz);
+
+        loadQuestions();
+    </script>
+</body>
+</html>
